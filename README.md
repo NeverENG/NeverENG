@@ -1,13 +1,14 @@
 
 
-# Hi, I'm BangBang
+
 ![Typing SVG](https://readme-typing-svg.demolab.com/?lines=种一棵树的最好的时间是十年前，其次是现在)<br>
 ## 🧭 About Me
-- I love CS and Csgo.
-- love backend and frontend.
-- I love use QQ, QQ number is 2967094107.
+- CS and Csgo.
+- GO & Rust & python & Typescript.
+- I love using QQ, QQ number is 2967094107.
 - My Wechat is a2967094107.
----
+
+![Yuxuan Lv's GitHub Stats](https://github-readme-stats-touchczy.vercel.app/api?icon_color=333&hide_border=true&title_color=333&username=NeverENG&show_icons=true&include_all_commits=true&number_format=long)
 
 ## 🔭 Currently contributing to
 
@@ -17,11 +18,3 @@
 | [Apache Dubbo-go](https://github.com/apache/dubbo-go) | Go RPC / microservices | Go implementation of Apache Dubbo. |
 | [Apache Dubbo .NET](https://github.com/apache/dubbo-net) | .NET RPC / microservices | .NET implementation of Apache Dubbo. |
 | [Getty](https://github.com/AlexStocks/getty) | Go networking / RPC | A Netty-like asynchronous network I/O library based on TCP/UDP/WebSocket; a bidirectional RPC framework based on JSON/Protobuf; a microservice framework based on ZooKeeper/etcd. |
-| [KairosFlux](https://github.com/NeverENG/KairosFlux) | AI-native time-series database | KairosDB - 更 AI native 的云原生时序数据库存储引擎 |
-
-## 📈 GitHub Activity
-<div align="center">
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=NeverENG&show_icons=true&hide_border=true&rank_icon=github)
-
-</div>
