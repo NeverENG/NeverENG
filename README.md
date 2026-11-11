@@ -1,13 +1,9 @@
-
-
-
-![Typing SVG](https://readme-typing-svg.demolab.com/?lines=种一棵树的最好的时间是十年前，其次是现在)<br>
 ## 🧭 About Me
 - CS and Csgo.
 - GO & Rust & python & Typescript.
 - I love using QQ, QQ number is 2967094107.
 - My Wechat is a2967094107.
-
+---
 ![Yuxuan Lv's GitHub Stats](https://github-readme-stats-touchczy.vercel.app/api?icon_color=333&hide_border=true&title_color=333&username=NeverENG&show_icons=true&include_all_commits=true&number_format=long)
 
 ## 🔭 Currently contributing to
