@@ -1,10 +1,19 @@
 ## 🧭 About Me
-- CS and Csgo.
+- NCUHOME & NCUSCC
 - GO & Rust & python & Typescript.
 - I love using QQ, QQ number is 2967094107.
 - My Wechat is a2967094107.
 ---
-![Yuxuan Lv's GitHub Stats](https://github-readme-stats-touchczy.vercel.app/api?icon_color=333&hide_border=true&title_color=333&username=NeverENG&show_icons=true&include_all_commits=true&number_format=long)
+  <table>
+  <tr>
+    <th>
+      <img alt="GitHub Stats" src="https://github-readme-stats-ins.vercel.app/api?username=NeverENG&show_icons=true&theme=city_lights&bg_color=0000&hide_border=true" align="center" />
+    </th>
+    <th>
+      <img alt="Top Langs" src="https://github-readme-stats-ins.vercel.app/api/top-langs/?username=NeverENG&layout=compact&theme=city_lights&bg_color=0000&hide_border=true&langs_count=10&hide=CMake" align="center" /> 
+    </th>
+  </tr>
+</table>
 
 ## 🔭 Currently contributing to
 
