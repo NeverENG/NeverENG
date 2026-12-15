@@ -1,8 +1,6 @@
 ## 🧭 About Me
-- NCUHOME & NCUSCC
+- NCUHOME & NCUSCC & Oceanbase committer
 - GO & Rust & python & Typescript.
-- I love using QQ, QQ number is 2967094107.
-- My Wechat is a2967094107.
 ---
   <table>
   <tr>
