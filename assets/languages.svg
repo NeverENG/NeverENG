@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="24" viewBox="0 0 330 24">
+  <style>text{font:14px system-ui,sans-serif;fill:#424962}@media(prefers-color-scheme:dark){text{fill:#dae0ef}}</style>
+  <circle cx="5" cy="12" r="4" fill="#35adbf"/><text x="17" y="17">Go</text>
+  <circle cx="64" cy="12" r="4" fill="#d88063"/><text x="76" y="17">Rust</text>
+  <circle cx="133" cy="12" r="4" fill="#dca639"/><text x="145" y="17">Python</text>
+  <circle cx="223" cy="12" r="4" fill="#5488ce"/><text x="235" y="17">TypeScript</text>
+</svg>
