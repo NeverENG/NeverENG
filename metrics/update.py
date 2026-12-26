@@ -61,7 +61,7 @@ def calendar():
             if not any(series):
                 raise ValueError('Empty calendar')
             print(days[0], days[-1], sum(series), 'contributions')
-            return series
+            return series, today - timedelta(days=len(series))
         except (KeyError, ValueError, OSError):
             if attempt == 2:
                 raise
@@ -119,10 +119,86 @@ def render(values, dark, mobile, series):
                  f'{sum(series):,} contributions · last 180 days</text>')
     return '\n'.join(parts + ['</svg>',''])
 
+TREE_BRANCHES = [
+((194,139),[(39,111),(61,98),(83,104),(109,86),(131,92)]),
+((210,121),[(92,67),(121,55),(146,61),(172,45)]),
+((230,89),[(195,37),(222,27),(245,35),(272,22),(296,36)]),
+((221,114),[(278,61),(309,56),(335,47),(360,61)]),
+((236,135),[(329,81),(354,94),(382,76),(411,92),(432,81)]),
+((280,133),[(390,122),(424,117),(459,111)])]
+
+TREE_BASE = """<svg viewBox="0 0 500 204" width="500" height="204" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="180 days of GitHub contributions">
+<style>.wood{color:#776171}@media(prefers-color-scheme:dark){.wood{color:#ba99a3}}</style>
+<g class="wood" fill="currentColor">
+<path d="M180 187Q209 186 223 176C247 154 191 144 211 113Q228 94 235 61C235 91 218 104 219 120C218 137 253 145 236 173Q234 181 273 187Q231 182 180 187"/>
+<path d="M229 155Q205 133 174 137T109 126Q143 136 178 133T223 144M214 130Q198 120 184 99T127 78Q163 75 185 96T215 121M217 117Q227 102 259 96T299 72Q289 94 261 99T218 124M221 136Q244 125 291 130T360 114Q333 139 290 134T228 144M265 131Q300 120 310 93Q306 119 278 132"/>
+<path opacity=".42" d="M51 188Q209 184 443 188Q225 189 51 188"/>
+</g>"""
+
+FALL = """<style>
+@media (prefers-reduced-motion: no-preference) {
+  .drift {animation: drift 15s linear infinite}
+  .late {animation-delay: -8s}
+  @keyframes drift {
+    0%   {opacity:0;transform:translate(0,0) rotate(15deg)}
+    6%   {opacity:.72;transform:translate(9px,9px) rotate(52deg)}
+    17%  {opacity:.8;transform:translate(23px,25px) rotate(108deg)}
+    29%  {opacity:.7;transform:translate(16px,46px) rotate(178deg)}
+    42%  {opacity:.55;transform:translate(34px,65px) rotate(252deg)}
+    52%,100% {opacity:0;transform:translate(47px,79px) rotate(300deg)}
+  }
+}
+</style>"""
+
+
+def render_tree(series, start, animated=True):
+    """One twig per seven-day group, with one petal per active day."""
+    if len(series) != 180:
+        raise ValueError('Tree requires 180 daily samples')
+    parts = [TREE_BASE]
+    petals = []
+    peak = math.log1p(max(series)) or 1
+    i = 0
+    origins = [[], []]
+    for (x, y), tips in TREE_BRANCHES:
+        for a, b in tips:
+            parts.append(f'<path class="wood" fill="none" stroke="currentColor" stroke-width=".85" '
+                         f'd="M{x} {y} C{(x+a)/2} {y-7} {a} {b+28} {a} {b}"/>')
+            week = series[i:i+7]
+            if any(week):
+                origins[int(a > 250)].append((a, b))
+            for j, n in enumerate(week):
+                day = start + timedelta(days=i)
+                i += 1
+                if not n:
+                    continue
+                angle = -160 + j * 47 + (i * 17 % 25) - 12
+                radius = 2 + (i * 13 % 5)
+                size = .65 + .65 * math.log1p(n) / peak
+                shade = sum(n >= k for k in (4, 10, 30))
+                color = ('#daa2a5', '#da7d86', '#cd5666', '#ac2947')[shade]
+                petals.append(f'<g class="petal" transform="translate({a} {b}) rotate({angle}) '
+                              f'translate(0 -{radius}) scale({size:.2f})">'
+                              f'<title>{day} · {n} contributions</title>'
+                              f'<path fill="{color}" d="M0 0Q-7 -7 -1 -12L0 -10L2 -12Q6 -6 0 0"/></g>')
+    parts.extend(petals)
+    if animated:
+        parts.append(FALL)
+        for side, candidates in enumerate(origins):
+            if not candidates:
+                continue
+            x, y = min(candidates, key=lambda pt: abs(pt[0] - (382 if side else 83)) + abs(pt[1]-97))
+            cls = 'drift late' if side else 'drift'
+            parts.append(f'<g transform="translate({x} {y}) scale({1 if side else -1} 1)">'
+                         f'<path class="{cls}" opacity="0" fill="#df7381" '
+                         'd="M0 5Q-5 0 1 -5Q5 0 0 5"/></g>')
+    return '\n'.join(parts + ['</svg>', ''])
+
+
 if __name__ == '__main__':
     values = stats()
     alt = ', '.join(f'{v} {label.lower()}' for v,label in zip(values,LABELS)).replace('prs', 'PRs')
-    series = calendar()
+    series, start = calendar()
     alt += f', {sum(series):,} contributions in the last 180 days'
     print(alt)
     for dark in (False, True):
@@ -132,8 +208,16 @@ if __name__ == '__main__':
             Path('assets', name+'.svg').write_text(svg)
             still = re.sub(r'<style>.*?</style>', '', svg, flags=re.S)
             Path('assets', name+'-still.svg').write_text(still)
+    for suffix in ('', '-still'):
+        tree = render_tree(series, start, animated=not suffix)
+        Path('assets', 'activity-tree'+suffix+'.svg').write_text(tree)
     readme = Path('README.md')
     text, count = re.subn(r'alt="GitHub activity[^"]*"', f'alt="GitHub activity — {alt}"', readme.read_text())
     if count != 1:
         raise ValueError('Expected one activity image')
+    active = sum(n > 0 for n in series)
+    text, count = re.subn(r'alt="Contribution tree[^"]*"',
+                          f'alt="Contribution tree — {active} active days in the last 180 days, one petal per active day"', text)
+    if count != 1:
+        raise ValueError('Expected one contribution tree')
     readme.write_text(text)
