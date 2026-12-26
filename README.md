@@ -2,10 +2,17 @@
 
 ### Hi, I’m NeverENG!
 
-I’m Yuxuan Lv, an OceanBase committer and a member of NCUHOME and NCUSCC.<br>
+I’m Yuxuan Lv, an OceanBase committer and a member of NCUHOME and NCUSCC. &nbsp; <a href="https://nevereng.github.io/">Blog ↗</a><br>
 I work on agent memory with [SeekMemory](https://github.com/NeverENG/SeekMemory) and time-series storage with [KairosFlux](https://github.com/NeverENG/KairosFlux).
 
-<sub><a href="https://nevereng.github.io/">Blog</a> &nbsp; · &nbsp; <a href="https://github.com/search?q=is%3Apr+is%3Apublic+author%3ANeverENG+is%3Amerged&amp;type=pullrequests">290 PRs merged</a> &nbsp; · &nbsp; <a href="https://github.com/search?q=is%3Apr+is%3Apublic+reviewed-by%3ANeverENG+-author%3ANeverENG&amp;type=pullrequests">107 PRs reviewed</a></sub>
+<p align="center">
+  <picture>
+    <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="assets/activity-dark-mobile.svg">
+    <source media="(max-width: 560px)" srcset="assets/activity-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+    <img src="assets/activity.svg" width="720" alt="GitHub activity — 131 stars earned, 290 merged PRs, 107 PRs reviewed, 129 issues opened">
+  </picture>
+</p>
 
 ### Selected pull requests
 
