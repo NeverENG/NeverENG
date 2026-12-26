@@ -1,4 +1,4 @@
-<a href="https://www.bilibili.com/video/BV1nLgLz9EYr/"><img src="assets/dusk.jpg" width="100%" alt="暮色里的弗洛洛回头望向你，海平线上有一道微弱的电波。"></a>
+<a href="https://www.bilibili.com/video/BV1nLgLz9EYr/"><img src="assets/dusk.png" width="100%" alt="暮色里的弗洛洛回头望向你，海平线上有一道微弱的电波。"></a>
 
 ### Hi, I’m NeverENG!
 
