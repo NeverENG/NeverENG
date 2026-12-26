@@ -2,9 +2,15 @@
 
 ### Hi, I’m NeverENG!
 
-我很美丽，代码偶尔也是。
+I’m Yuxuan Lv, an OceanBase committer and a member of NCUHOME and NCUSCC.<br>
+I work on agent memory with [SeekMemory](https://github.com/NeverENG/SeekMemory) and time-series storage with [KairosFlux](https://github.com/NeverENG/KairosFlux).
 
-平时写 Go 和 Rust，喜欢数据库和分布式系统。<br>
-在做 [SeekMemory](https://github.com/NeverENG/SeekMemory) 和 [KairosFlux](https://github.com/NeverENG/KairosFlux)，也给 [Dubbo-go](https://github.com/apache/dubbo-go) 提 PR。
+<sub><a href="https://nevereng.github.io/">Blog</a> &nbsp; · &nbsp; <a href="https://github.com/search?q=is%3Apr+is%3Apublic+author%3ANeverENG+is%3Amerged&amp;type=pullrequests">290 PRs merged</a> &nbsp; · &nbsp; <a href="https://github.com/search?q=is%3Apr+is%3Apublic+reviewed-by%3ANeverENG+-author%3ANeverENG&amp;type=pullrequests">107 PRs reviewed</a></sub>
 
-<sub>NCUHOME · NCUSCC · OceanBase Committer &nbsp;/&nbsp; <a href="https://nevereng.github.io/">Blog</a></sub>
+### Selected pull requests
+
+`01` &nbsp; **[Apache Dubbo-go Pixiu](https://github.com/apache/dubbo-go-pixiu/pull/1111)** · Fixed LLM request cancellation on client disconnect.
+
+`02` &nbsp; **[OceanBase PowerContext](https://github.com/oceanbase/powercontext/pull/3062)** · Added a reproducible benchmark for the gateway.
+
+`03` &nbsp; **[Getty](https://github.com/AlexStocks/getty/pull/147)** · Cut allocation per TCP write from 112 to 48 bytes in benchmarks.
