@@ -12,5 +12,18 @@
 <text x="630" y="43" font-family="Georgia,serif" font-size="32" fill="#30344d">129</text>
 <text x="630" y="66" font-family="Arial,sans-serif" font-size="13" letter-spacing=".5" fill="#545a72">Issues opened</text>
 <path transform="translate(540 40)" fill="#ba465b" d="M0 -6 Q0 -1 4 0 Q0 1 0 6 Q0 1 -4 0 Q0 -1 0 -6"/>
-<path transform="translate(360 90)" d="M-360 0 H-28 l5 -1 4 2 4 -4 4 6 4 -10 5 15 5 -19 5 16 4 -8 4 4 4 -2 4 1 H360" stroke="url(#fade)" stroke-width="1.25" stroke-linejoin="round" fill="none"/>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .signal { animation: pulse 4.8s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { transform: scaleY(.74); }
+    28% { transform: scaleY(1.08); }
+    45% { transform: scaleY(.85); }
+    59% { transform: scaleY(.96); }
+    85% { transform: scaleY(.74); }
+  }
+}
+</style>
+<g transform="translate(360 90)">
+<path class="signal" vector-effect="non-scaling-stroke" d="M-360 0 H-28 l5 -1 4 2 4 -4 4 6 4 -10 5 15 5 -19 5 16 4 -8 4 4 4 -2 4 1 H360" stroke="url(#fade)" stroke-width="1.25" stroke-linejoin="round" fill="none"/></g>
 </svg>

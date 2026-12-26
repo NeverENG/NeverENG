@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="106" viewBox="0 0 720 106" text-anchor="middle">
+<title>131 Stars earned · 290 Merged PRs · 107 PRs reviewed · 129 Issues opened</title>
+<defs><linearGradient id="fade"><stop stop-color="#ba465b" stop-opacity="0"/><stop offset=".45" stop-color="#ba465b"/><stop offset=".55" stop-color="#ba465b"/><stop offset="1" stop-color="#ba465b" stop-opacity="0"/></linearGradient></defs>
+<text x="90" y="43" font-family="Georgia,serif" font-size="32" fill="#30344d">131</text>
+<text x="90" y="66" font-family="Arial,sans-serif" font-size="13" letter-spacing=".5" fill="#545a72">Stars earned</text>
+<text x="270" y="43" font-family="Georgia,serif" font-size="32" fill="#30344d">290</text>
+<text x="270" y="66" font-family="Arial,sans-serif" font-size="13" letter-spacing=".5" fill="#545a72">Merged PRs</text>
+<path transform="translate(180 40)" fill="#ba465b" d="M0 -6 Q0 -1 4 0 Q0 1 0 6 Q0 1 -4 0 Q0 -1 0 -6"/>
+<text x="450" y="43" font-family="Georgia,serif" font-size="32" fill="#30344d">107</text>
+<text x="450" y="66" font-family="Arial,sans-serif" font-size="13" letter-spacing=".5" fill="#545a72">PRs reviewed</text>
+<path transform="translate(360 40)" fill="#ba465b" d="M0 -6 Q0 -1 4 0 Q0 1 0 6 Q0 1 -4 0 Q0 -1 0 -6"/>
+<text x="630" y="43" font-family="Georgia,serif" font-size="32" fill="#30344d">129</text>
+<text x="630" y="66" font-family="Arial,sans-serif" font-size="13" letter-spacing=".5" fill="#545a72">Issues opened</text>
+<path transform="translate(540 40)" fill="#ba465b" d="M0 -6 Q0 -1 4 0 Q0 1 0 6 Q0 1 -4 0 Q0 -1 0 -6"/>
+
+<g transform="translate(360 90)">
+<path class="signal" vector-effect="non-scaling-stroke" d="M-360 0 H-28 l5 -1 4 2 4 -4 4 6 4 -10 5 15 5 -19 5 16 4 -8 4 4 4 -2 4 1 H360" stroke="url(#fade)" stroke-width="1.25" stroke-linejoin="round" fill="none"/></g>
+</svg>

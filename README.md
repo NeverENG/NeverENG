@@ -7,6 +7,10 @@ I work on agent memory with [SeekMemory](https://github.com/NeverENG/SeekMemory)
 
 <p align="center">
   <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 560px) and (prefers-color-scheme: dark)" srcset="assets/activity-dark-mobile-still.svg">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 560px)" srcset="assets/activity-mobile-still.svg">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/activity-dark-still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/activity-still.svg">
     <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="assets/activity-dark-mobile.svg">
     <source media="(max-width: 560px)" srcset="assets/activity-mobile.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">

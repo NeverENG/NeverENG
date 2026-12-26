@@ -57,7 +57,23 @@ def render(values, dark, mobile):
         parts.append(f'<text x="{x}" y="{y+23}" font-family="Arial,sans-serif" font-size="13" letter-spacing=".5" fill="{muted}">{label}</text>')
         if i % cols:
             parts.append(f'<path transform="translate({x-w//cols//2} {y-3})" fill="{accent}" d="M0 -6 Q0 -1 4 0 Q0 1 0 6 Q0 1 -4 0 Q0 -1 0 -6"/>')
-    parts.append(f'<path transform="translate({w//2} {78 if mobile else 90})" d="M{-w//2} 0 H-28 l5 -1 4 2 4 -4 4 6 4 -10 5 15 5 -19 5 16 4 -8 4 4 4 -2 4 1 H{w//2}" stroke="url(#fade)" stroke-width="1.25" stroke-linejoin="round" fill="none"/>')
+    # Scale around the horizon, keeping the baseline and stroke weight fixed.
+    parts.append("""<style>
+@media (prefers-reduced-motion: no-preference) {
+  .signal { animation: pulse 4.8s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { transform: scaleY(.74); }
+    28% { transform: scaleY(1.08); }
+    45% { transform: scaleY(.85); }
+    59% { transform: scaleY(.96); }
+    85% { transform: scaleY(.74); }
+  }
+}
+</style>""")
+    parts.append(f'<g transform="translate({w//2} {78 if mobile else 90})">')
+    parts.append(f'<path class="signal" vector-effect="non-scaling-stroke" '
+                 f'd="M{-w//2} 0 H-28 l5 -1 4 2 4 -4 4 6 4 -10 5 15 5 -19 5 16 4 -8 4 4 4 -2 4 1 H{w//2}" '
+                 'stroke="url(#fade)" stroke-width="1.25" stroke-linejoin="round" fill="none"/></g>')
     return '\n'.join(parts + ['</svg>',''])
 
 if __name__ == '__main__':
@@ -67,7 +83,10 @@ if __name__ == '__main__':
     for dark in (False, True):
         for mobile in (False, True):
             name = 'activity' + ('-dark' if dark else '') + ('-mobile' if mobile else '')
-            Path('assets', name+'.svg').write_text(render(values, dark, mobile))
+            svg = render(values, dark, mobile)
+            Path('assets', name+'.svg').write_text(svg)
+            still = re.sub(r'<style>.*?</style>', '', svg, flags=re.S)
+            Path('assets', name+'-still.svg').write_text(still)
     readme = Path('README.md')
     text, count = re.subn(r'alt="GitHub activity[^"]*"', f'alt="GitHub activity — {alt}"', readme.read_text())
     if count != 1:
