@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80">
+  <title>Yuxuan Lv</title>
+  <style>
+    .ink{color:#35324c}.silk{color:#bd465b}
+    @media(prefers-color-scheme:dark){.ink{color:#f1e5ea}.silk{color:#ff9a9d}}
+  </style>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g class="silk">
+      <path stroke-width=".9" d="M40 37C48 66 85 70 118 64S190 53 223 59"/>
+      <path stroke-width=".6" d="M40 38Q19 39 14 19M40 38Q16 36 10 29M40 38Q25 33 23 12M40 38Q34 24 40 7M40 38Q49 26 50 13M40 38Q59 34 65 17M40 38Q61 43 71 29M40 38Q48 47 63 47"/>
+      <path stroke-width="1.5" d="M13 19l1 -2M9 28l-1 -1M23 12v-2M40 7l1 -2M50 13v-2M65 17l1 -2M71 29l1 -1M63 47l2 -.4"/>
+      <g fill="currentColor" stroke="none">
+        <path d="M40 38C34 23 20 25 23 33Q19 22 31 26Q41 30 40 38M40 38C39 31 44 18 54 22C45 18 42 26 40 38M40 38C29 27 26 15 34 17Q41 20 35 24Q37 17 33 19Q29 21 40 38M40 38Q55 17 58 30Q59 38 50 34Q59 34 55 29Q52 26 40 38"/>
+        <path d="M40 38C27 35 24 55 16 40C22 46 23 39 31 37Q36 35 40 38M40 38C49 32 55 47 64 38C55 51 47 35 40 38M40 38Q33 42 31 55Q25 45 40 38M40 38C50 41 43 58 56 52Q44 62 44 47Q43 41 40 38"/>
+      </g>
+    </g>
+    <g class="ink" stroke-width="1.65">
+      <path d="M71 31C74 21 97 5 92 19C90 26 75 47 87 41Q100 34 112 15C101 37 86 74 72 68C63 62 94 52 108 43"/>
+      <path d="M110 35Q97 56 119 36Q110 54 128 40M124 38Q132 29 135 42T145 41M125 50L146 33M148 35Q134 58 156 35Q147 55 165 40"/>
+      <path d="M175 37C175 30 158 41 161 47Q164 50 176 35Q166 56 185 37L179 48Q201 24 193 40C184 58 210 37 215 34"/>
+      <path d="M218 36C238 24 249 5 238 13C229 18 226 47 209 50C207 43 220 47 230 50Q242 54 248 46M244 38Q256 27 249 43Q246 55 263 35C256 43 270 42 284 32"/>
+    </g>
+  </g>
+</svg>

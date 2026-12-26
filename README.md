@@ -1,15 +1,17 @@
 <a href="https://www.bilibili.com/video/BV1nLgLz9EYr/"><img src="assets/dusk.png" width="100%" alt="暮色里的弗洛洛回头望向你，海平线上有一道微弱的电波。"></a>
 
-<h3 align="center">Yuxuan Lv</h3>
+<p align="center">
+  <img src="assets/signature.svg" width="252" alt="Yuxuan Lv">
+</p>
 
 <p align="center">
-  Full-stack developer focused on backend systems and AI-native tools.<br>
+  I’m a full-stack developer focused on backend systems and AI-native tools.<br>
   <sub>Nanchang University ’29 &nbsp; · &nbsp; OceanBase Committer &nbsp; · &nbsp; <a href="https://nevereng.github.io/">Blog ↗</a></sub>
 </p>
 
 <p align="center">
-  I’m building <a href="https://github.com/NeverENG/SeekMemory"><b>SeekMemory</b></a> to help AI agents trace memories back to their sources.<br>
-  More open source &nbsp; · &nbsp; <a href="https://github.com/apache/dubbo-net">Apache Dubbo .NET</a> &nbsp; · &nbsp; <a href="https://github.com/oceanbase/powercontext">PowerContext</a> &nbsp; · &nbsp; <a href="https://github.com/NeverENG/KairosFlux">KairosFlux</a>.
+  I build <a href="https://github.com/NeverENG/SeekMemory"><b>SeekMemory</b></a> so AI agents can trace each memory back to its source.<br>
+  I also work on <a href="https://github.com/apache/dubbo-net">Apache Dubbo .NET</a>, <a href="https://github.com/oceanbase/powercontext">PowerContext</a> and <a href="https://github.com/NeverENG/KairosFlux">KairosFlux</a>.
 </p>
 
 <p align="center">

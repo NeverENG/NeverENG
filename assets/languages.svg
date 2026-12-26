@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="330" height="24" viewBox="0 0 330 24">
   <style>text{font:14px system-ui,sans-serif;fill:#424962}@media(prefers-color-scheme:dark){text{fill:#dae0ef}}</style>
-  <circle cx="5" cy="12" r="4" fill="#35adbf"/><text x="17" y="17">Go</text>
-  <circle cx="64" cy="12" r="4" fill="#d88063"/><text x="76" y="17">Rust</text>
-  <circle cx="133" cy="12" r="4" fill="#dca639"/><text x="145" y="17">Python</text>
-  <circle cx="223" cy="12" r="4" fill="#5488ce"/><text x="235" y="17">TypeScript</text>
+  <path transform="translate(6 12) rotate(-6)" fill="#bd5067" d="M-5 4Q-5 -4 5 -5Q3 5 -5 4"/><text x="17" y="17">Go</text>
+  <path transform="translate(65 12) rotate(20)" fill="#cd786c" d="M-5 4Q-5 -4 5 -5Q3 5 -5 4"/><text x="76" y="17">Rust</text>
+  <path transform="translate(134 12) rotate(-22)" fill="#a66983" d="M-5 4Q-5 -4 5 -5Q3 5 -5 4"/><text x="145" y="17">Python</text>
+  <path transform="translate(224 12) rotate(12)" fill="#88769e" d="M-5 4Q-5 -4 5 -5Q3 5 -5 4"/><text x="235" y="17">TypeScript</text>
 </svg>
