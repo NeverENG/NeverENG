@@ -62,7 +62,7 @@ def render(values, dark, mobile):
 
 if __name__ == '__main__':
     values = stats()
-    alt = ', '.join(f'{v} {label.lower().replace('prs', 'PRs')}' for v,label in zip(values,LABELS))
+    alt = ', '.join(f'{v} {label.lower()}' for v,label in zip(values,LABELS)).replace('prs', 'PRs')
     print(alt)
     for dark in (False, True):
         for mobile in (False, True):
