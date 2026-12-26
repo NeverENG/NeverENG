@@ -1,5 +1,7 @@
 """Refresh public profile metrics. Run with Python 3 from the repo root."""
 import json
+import math
+from datetime import datetime, timedelta, timezone
 import os
 from pathlib import Path
 import re
@@ -42,14 +44,52 @@ def stats():
 
 LABELS = ['Stars earned', 'Merged PRs', 'PRs reviewed', 'Issues opened']
 
-def render(values, dark, mobile):
+def calendar():
+    """The last 180 complete UTC days. Never authenticate the public calendar request."""
+    today = datetime.now(timezone.utc).date()
+    days = [(today - timedelta(days=n)).isoformat() for n in range(180, 0, -1)]
+    req = Request('https://github.com/users/NeverENG/contributions',
+                  headers={'Accept-Language': 'en-US', 'User-Agent': 'NeverENG-profile'})
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=25) as response:
+                html = response.read().decode()
+            dates = dict(re.findall(r'<td\b[^>]*data-date="([\d-]+)"[^>]*\bid="([^"]+)"', html))
+            labels = re.findall(r'<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contributions?\b', html)
+            counts = {key: int(n.replace('No','0').replace(',','')) for key,n in labels}
+            series = [counts[dates[d]] for d in days]
+            if not any(series):
+                raise ValueError('Empty calendar')
+            print(days[0], days[-1], sum(series), 'contributions')
+            return series
+        except (KeyError, ValueError, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
+
+
+def waveform(series, width):
+    # One sample per day. Alternating polarity evokes the horizon in the banner.
+    # Logarithmic amplitude keeps quieter days visible alongside large spikes.
+    step = (width - 16) / len(series)
+    peak = math.log1p(max(series, default=0)) or 1
+    path = ['M0 0 H8']
+    for i, n in enumerate(series):
+        x = 8 + (i + .5) * step
+        y = (-1 if i % 2 else 1) * 18 * math.log1p(n) / peak
+        path.append(f'C{x-step*.22:.2f} 0 {x-step*.22:.2f} {y:.2f} {x:.2f} {y:.2f} '
+                    f'S{x+step*.22:.2f} 0 {x+step*.5:.2f} 0')
+    return ' '.join(path) + f' H{width}'
+
+
+def render(values, dark, mobile, series):
     ink, muted, accent = ('#f1e5ea','#bcbace','#ff9a9d') if dark else ('#30344d','#545a72','#ba465b')
-    w, h = (352, 164) if mobile else (720, 106)
+    w, h = (352, 220) if mobile else (720, 145)
     cols = 2 if mobile else 4
     title = ' · '.join(f'{v} {label}' for v,label in zip(values,LABELS))
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" text-anchor="middle">',
              f'<title>{title}</title>',
-             f'<defs><linearGradient id="fade"><stop stop-color="{accent}" stop-opacity="0"/><stop offset=".45" stop-color="{accent}"/><stop offset=".55" stop-color="{accent}"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></linearGradient></defs>']
+             f'<defs><linearGradient id="fade"><stop stop-color="{accent}" stop-opacity=".28"/><stop offset=".12" stop-color="{accent}"/><stop offset=".88" stop-color="{accent}"/><stop offset="1" stop-color="{accent}" stop-opacity=".28"/></linearGradient></defs>']
     for i,(value,label) in enumerate(zip(values,LABELS)):
         x = int((i % cols + .5) * w / cols)
         y = (34 + (i // cols)*86) if mobile else 43
@@ -62,28 +102,33 @@ def render(values, dark, mobile):
 @media (prefers-reduced-motion: no-preference) {
   .signal { animation: pulse 4.8s ease-in-out infinite; }
   @keyframes pulse {
-    0%, 100% { transform: scaleY(.74); }
-    28% { transform: scaleY(1.08); }
-    45% { transform: scaleY(.85); }
-    59% { transform: scaleY(.96); }
-    85% { transform: scaleY(.74); }
+    0%, 100% { transform: scaleY(.88); }
+    28% { transform: scaleY(1.02); }
+    45% { transform: scaleY(.93); }
+    59% { transform: scaleY(.98); }
+    85% { transform: scaleY(.88); }
   }
 }
 </style>""")
-    parts.append(f'<g transform="translate({w//2} {78 if mobile else 90})">')
+    baseline = 176 if mobile else 100
+    parts.append(f'<g transform="translate(0 {baseline})">')
     parts.append(f'<path class="signal" vector-effect="non-scaling-stroke" '
-                 f'd="M{-w//2} 0 H-28 l5 -1 4 2 4 -4 4 6 4 -10 5 15 5 -19 5 16 4 -8 4 4 4 -2 4 1 H{w//2}" '
-                 'stroke="url(#fade)" stroke-width="1.25" stroke-linejoin="round" fill="none"/></g>')
+                 f'd="{waveform(series,w)}" stroke="url(#fade)" stroke-width="1.2" fill="none"/></g>')
+    parts.append(f'<text x="{w//2}" y="{baseline+35}" font-family="Arial,sans-serif" '
+                 f'font-size="12" letter-spacing=".5" fill="{muted}">'
+                 f'{sum(series):,} contributions · last 180 days</text>')
     return '\n'.join(parts + ['</svg>',''])
 
 if __name__ == '__main__':
     values = stats()
     alt = ', '.join(f'{v} {label.lower()}' for v,label in zip(values,LABELS)).replace('prs', 'PRs')
+    series = calendar()
+    alt += f', {sum(series):,} contributions in the last 180 days'
     print(alt)
     for dark in (False, True):
         for mobile in (False, True):
             name = 'activity' + ('-dark' if dark else '') + ('-mobile' if mobile else '')
-            svg = render(values, dark, mobile)
+            svg = render(values, dark, mobile, series)
             Path('assets', name+'.svg').write_text(svg)
             still = re.sub(r'<style>.*?</style>', '', svg, flags=re.S)
             Path('assets', name+'-still.svg').write_text(still)
