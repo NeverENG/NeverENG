@@ -27,13 +27,13 @@
     <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="assets/activity-dark-mobile.svg">
     <source media="(max-width: 560px)" srcset="assets/activity-mobile.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-    <img src="assets/activity.svg" width="720" alt="GitHub activity — 132 stars earned, 335 merged PRs, 155 PRs reviewed, 197 issues opened, 2,249 contributions in the last 180 days">
+    <img src="assets/activity.svg" width="720" alt="GitHub activity — 132 stars earned, 335 merged PRs, 155 PRs reviewed, 198 issues opened, 2,260 contributions in the last 180 days">
   </picture>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/activity-tree-still.svg">
-    <img src="assets/activity-tree.svg" width="500" alt="Contribution tree — 121 active days in the last 180 days, one petal per active day">
+    <img src="assets/activity-tree.svg" width="500" alt="Contribution tree — 122 active days in the last 180 days, one petal per active day">
   </picture>
 </p>
